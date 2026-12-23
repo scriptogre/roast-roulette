@@ -34,7 +34,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
       # Don't install the project
       --no-install-project
 
-ADD . /app
+COPY . /app
 
 # Install project
 RUN --mount=type=cache,target=/root/.cache/uv \

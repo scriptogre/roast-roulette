@@ -1,11 +1,17 @@
-# Only send application files to the builder.
-*
-!pyproject.toml
-!uv.lock
-!manage.py
-!config/
-!main/
-!compose/django/start
-**/.env*
-**/*.key
+**/.git
+**/.env
+**/.env.*
 **/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/.venv
+**/__pycache__
+**/node_modules
+**/.pytest_cache
+**/.ruff_cache
+**/*.sqlite3
+**/*.sqlite3-*
+data/
+media/
+staticfiles/
