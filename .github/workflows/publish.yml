@@ -1,0 +1,39 @@
+name: Publish image
+
+on:
+  push:
+    branches:
+      - pi-production
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: publish-image
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/pi-production'
+    uses: docker/github-builder/.github/workflows/build.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
+
+    with:
+      file: ./compose/django/Dockerfile
+      platforms: linux/amd64
+      build-args: ENVIRONMENT=production
+
+      output: image
+      push: true
+      sign: 'false'
+
+      set-meta-labels: true
+      meta-images: ghcr.io/${{ github.repository }}
+      meta-tags: |
+        production
+        ${{ github.sha }}
+
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}

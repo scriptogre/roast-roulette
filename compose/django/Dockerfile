@@ -34,7 +34,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
       # Don't install the project
       --no-install-project
 
-ADD . /app
+COPY . /app
 
 # Install project
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -72,3 +72,7 @@ RUN sed -i 's/\r$//g' /start && chmod +x /start
 
 # Switch to `django` user
 USER django
+
+EXPOSE 8000
+
+CMD ["/start"]
