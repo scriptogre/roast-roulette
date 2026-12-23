@@ -72,3 +72,7 @@ RUN sed -i 's/\r$//g' /start && chmod +x /start
 
 # Switch to `django` user
 USER django
+
+EXPOSE 8000
+
+CMD ["/start"]
